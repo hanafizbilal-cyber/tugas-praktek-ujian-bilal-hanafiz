@@ -1,434 +1,196 @@
 @extends('layouts.main')
+
 @section('content')
-    <!--begin::App Main-->
-    <main class="app-main"> 
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-            <!--begin::Container-->
-            <div class="container-fluid">
-                <!--begin::Row-->
-                <div class="row">
-                    <div class="col-sm-6">
-                        <h1 class="mb-0 fs-3">Dashboard</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb float-sm-end">
-                                <li class="breadcrumb-item"><a href="#">Home</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-                            </ol>
-                        </nav>
-                    </div>
+<!-- Baris 1: 3 Kartu Statistik Utama -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-modern p-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <span class="text-muted small fw-semibold">Total Siswa</span>
+                    <h2 class="fw-bold my-2">{{ $totalSiswa }}</h2>
+                    <span class="text-success small fw-medium">
+                        <i class="bi bi-graph-up-arrow"></i> Data aktif di sistem
+                    </span>
                 </div>
-                <!--end::Row-->
+                <div class="icon-box-blue">
+                    <i class="bi bi-people-fill"></i>
+                </div>
             </div>
-            <!--end::Container-->
         </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-            <!--begin::Container-->
-            <div class="container-fluid">
-                <!--begin::Row-->
-                <div class="row">
-                    <!--begin::Col-->
-                    <div class="col-lg-3 col-6">
-                        <!--begin::Small Box Widget 1-->
-                        <div class="small-box text-bg-primary">
-                            <div class="inner">
-                                <h3>150</h3>
+    </div>
 
-                                <p>New Orders</p>
-                            </div>
-                            <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path
-                                    d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z">
-                                </path>
-                            </svg>
-                            <a href="#"
-                                class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
-                                More info <i class="bi bi-link-45deg"></i>
-                            </a>
-                        </div>
-                        <!--end::Small Box Widget 1-->
-                    </div>
-                    <!--end::Col-->
-                    <div class="col-lg-3 col-6">
-                        <!--begin::Small Box Widget 2-->
-                        <div class="small-box text-bg-success">
-                            <div class="inner">
-                                <h3>53<sup class="fs-5">%</sup></h3>
-
-                                <p>Bounce Rate</p>
-                            </div>
-                            <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path
-                                    d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z">
-                                </path>
-                            </svg>
-                            <a href="#"
-                                class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
-                                More info <i class="bi bi-link-45deg"></i>
-                            </a>
-                        </div>
-                        <!--end::Small Box Widget 2-->
-                    </div>
-                    <!--end::Col-->
-                    <div class="col-lg-3 col-6">
-                        <!--begin::Small Box Widget 3-->
-                        <div class="small-box text-bg-warning">
-                            <div class="inner">
-                                <h3>44</h3>
-
-                                <p>User Registrations</p>
-                            </div>
-                            <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path
-                                    d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z">
-                                </path>
-                            </svg>
-                            <a href="#"
-                                class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover">
-                                More info <i class="bi bi-link-45deg"></i>
-                            </a>
-                        </div>
-                        <!--end::Small Box Widget 3-->
-                    </div>
-                    <!--end::Col-->
-                    <div class="col-lg-3 col-6">
-                        <!--begin::Small Box Widget 4-->
-                        <div class="small-box text-bg-danger">
-                            <div class="inner">
-                                <h3>65</h3>
-
-                                <p>Unique Visitors</p>
-                            </div>
-                            <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path clip-rule="evenodd" fill-rule="evenodd"
-                                    d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z">
-                                </path>
-                                <path clip-rule="evenodd" fill-rule="evenodd"
-                                    d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z">
-                                </path>
-                            </svg>
-                            <a href="#"
-                                class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
-                                More info <i class="bi bi-link-45deg"></i>
-                            </a>
-                        </div>
-                        <!--end::Small Box Widget 4-->
-                    </div>
-                    <!--end::Col-->
+    <div class="col-md-4">
+        <div class="card card-modern p-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <span class="text-muted small fw-semibold">Kompetensi Keahlian</span>
+                    <h2 class="fw-bold my-2">4 Jurusan</h2>
+                    <span class="text-primary small fw-medium">
+                        RPL, TKJ, DKV, dan Accounting
+                    </span>
                 </div>
-                <!--end::Row-->
-                <!--begin::Row-->
-                <div class="row">
-                    <!-- Start col -->
-                    <div class="col-lg-7 connectedSortable">
-                        <div class="card mb-4">
-                            <div class="card-header">
-                                <h3 class="card-title">Sales Value</h3>
-                            </div>
-
-                            <div class="card-body">
-                                <div class="position-relative" style="height: 300px">
-                                    <canvas id="revenue-chart" role="img"
-                                        aria-label="Area chart of digital goods and electronics sales, January to July 2023"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- /.card -->
-
-                        <!-- DIRECT CHAT -->
-                        <div class="card direct-chat direct-chat-primary mb-4">
-                            <div class="card-header">
-                                <h3 class="card-title">Direct Chat</h3>
-
-                                <div class="card-tools">
-                                    <span title="3 New Messages" class="badge text-bg-primary"> 3 </span>
-                                    <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse"
-                                        aria-label="Collapse card">
-                                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-tool" title="Contacts"
-                                        data-lte-toggle="chat-pane">
-                                        <i class="bi bi-chat-text-fill"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-tool" data-lte-toggle="card-remove"
-                                        aria-label="Remove card">
-                                        <i class="bi bi-x-lg"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                                <!-- Conversations are loaded here -->
-                                <div class="direct-chat-messages" role="log" tabindex="0"
-                                    aria-label="Chat messages">
-                                    <!-- Message. Default to the start -->
-                                    <div class="direct-chat-msg">
-                                        <div class="direct-chat-infos clearfix">
-                                            <span class="direct-chat-name float-start"> Alexander Pierce </span>
-                                            <span class="direct-chat-timestamp float-end"> 23 Jan 2:00 pm </span>
-                                        </div>
-                                        <!-- /.direct-chat-infos -->
-                                        <img class="direct-chat-img"
-                                            src="{{ asset('lte/dist/assets/img/user1-128x128.jpg') }}"
-                                            alt="message user image" />
-                                        <!-- /.direct-chat-img -->
-                                        <div class="direct-chat-text">
-                                            Is this template really for free? That's unbelievable!
-                                        </div>
-                                        <!-- /.direct-chat-text -->
-                                    </div>
-                                    <!-- /.direct-chat-msg -->
-
-                                    <!-- Message to the end -->
-                                    <div class="direct-chat-msg end">
-                                        <div class="direct-chat-infos clearfix">
-                                            <span class="direct-chat-name float-end"> Sarah Bullock </span>
-                                            <span class="direct-chat-timestamp float-start"> 23 Jan 2:05 pm </span>
-                                        </div>
-                                        <!-- /.direct-chat-infos -->
-                                        <img class="direct-chat-img"
-                                            src="{{ asset('lte/dist/assets/img/user3-128x128.jpg') }}"
-                                            alt="message user image" />
-                                        <!-- /.direct-chat-img -->
-                                        <div class="direct-chat-text">You better believe it!</div>
-                                        <!-- /.direct-chat-text -->
-                                    </div>
-                                    <!-- /.direct-chat-msg -->
-
-                                    <!-- Message. Default to the start -->
-                                    <div class="direct-chat-msg">
-                                        <div class="direct-chat-infos clearfix">
-                                            <span class="direct-chat-name float-start"> Alexander Pierce </span>
-                                            <span class="direct-chat-timestamp float-end"> 23 Jan 5:37 pm </span>
-                                        </div>
-                                        <!-- /.direct-chat-infos -->
-                                        <img class="direct-chat-img"
-                                            src="{{ asset('lte/dist/assets/img/user1-128x128.jpg') }}"
-                                            alt="message user image" />
-                                        <!-- /.direct-chat-img -->
-                                        <div class="direct-chat-text">
-                                            Working with AdminLTE on a great new app! Wanna join?
-                                        </div>
-                                        <!-- /.direct-chat-text -->
-                                    </div>
-                                    <!-- /.direct-chat-msg -->
-
-                                    <!-- Message to the end -->
-                                    <div class="direct-chat-msg end">
-                                        <div class="direct-chat-infos clearfix">
-                                            <span class="direct-chat-name float-end"> Sarah Bullock </span>
-                                            <span class="direct-chat-timestamp float-start"> 23 Jan 6:10 pm </span>
-                                        </div>
-                                        <!-- /.direct-chat-infos -->
-                                        <img class="direct-chat-img"
-                                            src="{{ asset('lte/dist/assets/img/user3-128x128.jpg') }}"
-                                            alt="message user image" />
-                                        <!-- /.direct-chat-img -->
-                                        <div class="direct-chat-text">I would love to.</div>
-                                        <!-- /.direct-chat-text -->
-                                    </div>
-                                    <!-- /.direct-chat-msg -->
-                                </div>
-                                <!-- /.direct-chat-messages-->
-
-                                <!-- Contacts are loaded here -->
-                                <div class="direct-chat-contacts">
-                                    <ul class="contacts-list">
-                                        <li>
-                                            <a href="#">
-                                                <img class="contacts-list-img"
-                                                    src="{{ asset('lte/dist/assets/img/user1-128x128.jpg') }}"
-                                                    alt="User Avatar" />
-
-                                                <div class="contacts-list-info">
-                                                    <span class="contacts-list-name">
-                                                        Count Dracula
-                                                        <small class="contacts-list-date float-end"> 2/28/2023
-                                                        </small>
-                                                    </span>
-                                                    <span class="contacts-list-msg"> How have you been? I was...
-                                                    </span>
-                                                </div>
-                                                <!-- /.contacts-list-info -->
-                                            </a>
-                                        </li>
-                                        <!-- End Contact Item -->
-                                        <li>
-                                            <a href="#">
-                                                <img class="contacts-list-img"
-                                                    src="{{ asset('lte/dist/assets/img/user7-128x128.jpg') }}"
-                                                    alt="User Avatar" />
-
-                                                <div class="contacts-list-info">
-                                                    <span class="contacts-list-name">
-                                                        Sarah Doe
-                                                        <small class="contacts-list-date float-end"> 2/23/2023
-                                                        </small>
-                                                    </span>
-                                                    <span class="contacts-list-msg"> I will be waiting for...
-                                                    </span>
-                                                </div>
-                                                <!-- /.contacts-list-info -->
-                                            </a>
-                                        </li>
-                                        <!-- End Contact Item -->
-                                        <li>
-                                            <a href="#">
-                                                <img class="contacts-list-img"
-                                                    src="{{ asset('lte/dist/assets/img/user3-128x128.jpg') }}"
-                                                    alt="User Avatar" />
-
-                                                <div class="contacts-list-info">
-                                                    <span class="contacts-list-name">
-                                                        Nadia Jolie
-                                                        <small class="contacts-list-date float-end"> 2/20/2023
-                                                        </small>
-                                                    </span>
-                                                    <span class="contacts-list-msg"> I'll call you back at...
-                                                    </span>
-                                                </div>
-                                                <!-- /.contacts-list-info -->
-                                            </a>
-                                        </li>
-                                        <!-- End Contact Item -->
-                                        <li>
-                                            <a href="#">
-                                                <img class="contacts-list-img"
-                                                    src="{{ asset('lte/dist/assets/img/user5-128x128.jpg') }}"
-                                                    alt="User Avatar" />
-
-                                                <div class="contacts-list-info">
-                                                    <span class="contacts-list-name">
-                                                        Nora S. Vans
-                                                        <small class="contacts-list-date float-end"> 2/10/2023
-                                                        </small>
-                                                    </span>
-                                                    <span class="contacts-list-msg"> Where is your new... </span>
-                                                </div>
-                                                <!-- /.contacts-list-info -->
-                                            </a>
-                                        </li>
-                                        <!-- End Contact Item -->
-                                        <li>
-                                            <a href="#">
-                                                <img class="contacts-list-img"
-                                                    src="{{ asset('lte/dist/assets/img/user6-128x128.jpg') }}"
-                                                    alt="User Avatar" />
-
-                                                <div class="contacts-list-info">
-                                                    <span class="contacts-list-name">
-                                                        John K.
-                                                        <small class="contacts-list-date float-end"> 1/27/2023
-                                                        </small>
-                                                    </span>
-                                                    <span class="contacts-list-msg"> Can I take a look at...
-                                                    </span>
-                                                </div>
-                                                <!-- /.contacts-list-info -->
-                                            </a>
-                                        </li>
-                                        <!-- End Contact Item -->
-                                        <li>
-                                            <a href="#">
-                                                <img class="contacts-list-img"
-                                                    src="{{ asset('lte/dist/assets/img/user8-128x128.jpg') }}"
-                                                    alt="User Avatar" />
-
-                                                <div class="contacts-list-info">
-                                                    <span class="contacts-list-name">
-                                                        Kenneth M.
-                                                        <small class="contacts-list-date float-end"> 1/4/2023
-                                                        </small>
-                                                    </span>
-                                                    <span class="contacts-list-msg"> Never mind I found... </span>
-                                                </div>
-                                                <!-- /.contacts-list-info -->
-                                            </a>
-                                        </li>
-                                        <!-- End Contact Item -->
-                                    </ul>
-                                    <!-- /.contacts-list -->
-                                </div>
-                                <!-- /.direct-chat-pane -->
-                            </div>
-                            <!-- /.card-body -->
-                            <div class="card-footer">
-                                <form action="#" method="post">
-                                    <div class="input-group">
-                                        <input type="text" name="message" placeholder="Type Message ..."
-                                            class="form-control" />
-                                        <span class="input-group-append">
-                                            <button type="button" class="btn btn-primary">Send</button>
-                                        </span>
-                                    </div>
-                                </form>
-                            </div>
-                            <!-- /.card-footer-->
-                        </div>
-                        <!-- /.direct-chat -->
-                    </div>
-                    <!-- /.Start col -->
-
-                    <!-- Start col -->
-                    <div class="col-lg-5 connectedSortable">
-                        <div class="card text-white bg-primary bg-gradient border-primary mb-4">
-                            <div class="card-header border-0">
-                                <h3 class="card-title">Sales Value</h3>
-                                <div class="card-tools">
-                                    <button type="button" class="btn btn-primary btn-sm" data-lte-toggle="card-collapse"
-                                        aria-label="Collapse card">
-                                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <div id="world-map" style="height: 220px"></div>
-                            </div>
-                            <div class="card-footer border-0">
-                                <!--begin::Row-->
-                                <div class="row">
-                                    <div class="col-4 text-center">
-                                        <div class="position-relative" style="height: 50px">
-                                            <canvas id="sparkline-1" role="img" aria-label="Visitors trend"></canvas>
-                                        </div>
-                                        <div class="text-white">Visitors</div>
-                                    </div>
-                                    <div class="col-4 text-center">
-                                        <div class="position-relative" style="height: 50px">
-                                            <canvas id="sparkline-2" role="img" aria-label="Online trend"></canvas>
-                                        </div>
-                                        <div class="text-white">Online</div>
-                                    </div>
-                                    <div class="col-4 text-center">
-                                        <div class="position-relative" style="height: 50px">
-                                            <canvas id="sparkline-3" role="img" aria-label="Sales trend"></canvas>
-                                        </div>
-                                        <div class="text-white">Sales</div>
-                                    </div>
-                                </div>
-                                <!--end::Row-->
-                            </div>
-                        </div>
-                    </div>
-                    <!-- /.Start col -->
+                <div class="icon-box-blue">
+                    <i class="bi bi-laptop"></i>
                 </div>
-                <!-- /.row (main row) -->
             </div>
-            <!--end::Container-->
         </div>
-        <!--end::App Content-->
-    </main>
-    <!--end::App Main-->
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-modern p-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <span class="text-muted small fw-semibold">Tahun Ajaran</span>
+                    <h2 class="fw-bold my-2">2026/2027</h2>
+                    <span class="text-success small fw-medium">
+                        <i class="bi bi-check-circle"></i> Semester Ganjil
+                    </span>
+                </div>
+                <div class="icon-box-blue">
+                    <i class="bi bi-bar-chart-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Baris 2: Kartu Mini + Grafik Aktivitas -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-5">
+        <div class="row g-3 h-100">
+            <div class="col-6">
+                <div class="card card-modern p-3 h-100 d-flex flex-column justify-content-center">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-info-subtle text-info p-2 rounded-3"><i class="bi bi-person-check fs-5"></i></span>
+                        <h4 class="fw-bold mb-0">95%</h4>
+                    </div>
+                    <span class="text-muted small">Kehadiran Siswa</span>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card card-modern p-3 h-100 d-flex flex-column justify-content-center">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-primary-subtle text-primary p-2 rounded-3"><i class="bi bi-journal-check fs-5"></i></span>
+                        <h4 class="fw-bold mb-0">12</h4>
+                    </div>
+                    <span class="text-muted small">Rombongan Belajar</span>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card card-modern p-3 h-100 d-flex flex-column justify-content-center">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-warning-subtle text-warning p-2 rounded-3"><i class="bi bi-award fs-5"></i></span>
+                        <h4 class="fw-bold mb-0">88%</h4>
+                    </div>
+                    <span class="text-muted small">Kelulusan Praktik</span>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card card-modern p-3 h-100 d-flex flex-column justify-content-center">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-danger-subtle text-danger p-2 rounded-3"><i class="bi bi-star fs-5"></i></span>
+                        <h4 class="fw-bold mb-0">A</h4>
+                    </div>
+                    <span class="text-muted small">Akreditasi Sekolah</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card card-modern p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">Statistik Keaktifan Akademik</h6>
+                <span class="badge bg-light text-secondary border">Bulanan</span>
+            </div>
+            <div style="height: 190px;">
+                <canvas id="activityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Baris 3: Tabel Siswa Terbaru -->
+<div class="card card-modern p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h6 class="fw-bold mb-0">Siswa Terbaru</h6>
+        @if(Auth::user()->role === 'admin')
+            <a href="{{ route('siswa.create') }}" class="btn btn-outline-primary btn-sm rounded-3">
+                <i class="bi bi-person-plus me-1"></i> Add Student
+            </a>
+        @endif
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-muted small">
+                <tr>
+                    <th>NIS</th>
+                    <th>NAMA LENGKAP</th>
+                    <th>KELAS</th>
+                    <th>JURUSAN</th>
+                    <th>STATUS</th>
+                    @if(Auth::user()->role === 'admin')
+                        <th class="text-end">AKSI</th>
+                    @endif
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($siswas as $siswa)
+                    <tr>
+                        <td class="fw-semibold">{{ $siswa->nis }}</td>
+                        <td>{{ $siswa->nama }}</td>
+                        <td>{{ $siswa->kelas }}</td>
+                        <td>{{ $siswa->jurusan }}</td>
+                        <td><span class="badge bg-success rounded-pill px-3">Active</span></td>
+                        @if(Auth::user()->role === 'admin')
+                            <td class="text-end">
+                                <a href="{{ route('siswa.edit', $siswa->id) }}" class="btn btn-sm btn-light text-secondary">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                        @endif
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="{{ Auth::user()->role === 'admin' ? 6 : 5 }}" class="text-center text-muted py-4">Belum ada data siswa.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 @endsection
 
-
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    const ctx = document.getElementById('activityChart');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Keaktifan (%)',
+                data: [62, 55, 78, 65, 88, 72, 92],
+                borderColor: '#facc15',
+                backgroundColor: 'rgba(250, 204, 21, 0.15)',
+                borderWidth: 3,
+                tension: 0.45,
+                fill: true,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { min: 0, max: 100, ticks: { stepSize: 25 } }
+            }
+        }
+    });
+</script>
+@endpush

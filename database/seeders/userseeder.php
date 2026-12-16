@@ -20,7 +20,13 @@ class userseeder extends Seeder
                 'name' => 'Bilal',
                 'email' => 'hanafizbilal@gmail.com',
                 'password' => Hash::make('admin1234'),
-            ]
+            ],
+            [
+                'name' => 'aurora',
+                'email' => 'rorayoya@gmail.com',
+                'password' => Hash::make('admin1234'),
+            ],
+
         ]);
     }
 }

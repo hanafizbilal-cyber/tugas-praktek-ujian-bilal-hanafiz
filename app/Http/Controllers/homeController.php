@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Foundation\Auth\User;
+use App\Models\Siswa;
 use Illuminate\Http\Request;
 
 class homeController extends Controller
 {
-    public function index ()
+    public function index()
     {
-        $data =User ::get();
-        return view("index", compact('data'));
-        
+        $totalSiswa = Siswa::count();
+        $siswas = Siswa::latest()->take(5)->get();
+        return view('index', compact('totalSiswa', 'siswas'));
     }
 }
